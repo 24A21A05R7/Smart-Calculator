@@ -1,0 +1,296 @@
+/* ==========================================================
+   Smart Calculator - style.css
+   1. Theme colours   2. Base   3. Layout   4. Display
+   5. Buttons         6. History   7. Responsive
+   ========================================================== */
+
+/* ---------- 1. Theme colours (CSS variables) ---------- */
+:root,
+:root[data-theme="dark"] {
+  --bg-page: radial-gradient(circle at top left, #1f2547 0%, #0b0e1a 65%);
+  --bg-card: #151a2e;
+  --bg-display: #0d1120;
+  --text-main: #f2f4ff;
+  --text-muted: #8f98c0;
+  --btn-number: #232a47;
+  --btn-function: #38415f;
+  --btn-operator: #6c5ce7;
+  --btn-operator-text: #ffffff;
+  --equals-start: #00c2a8;
+  --equals-end: #00a1d6;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --danger: #ff6b81;
+}
+
+:root[data-theme="light"] {
+  --bg-page: linear-gradient(135deg, #e6ebff 0%, #f8f9ff 100%);
+  --bg-card: #ffffff;
+  --bg-display: #f1f3fb;
+  --text-main: #1b2040;
+  --text-muted: #6b7194;
+  --btn-number: #eef0fa;
+  --btn-function: #d9ddf0;
+  --btn-operator: #6c5ce7;
+  --btn-operator-text: #ffffff;
+  --equals-start: #00b89f;
+  --equals-end: #0094c8;
+  --border: rgba(0, 0, 0, 0.08);
+  --shadow: 0 20px 50px rgba(80, 90, 150, 0.22);
+  --danger: #e0243f;
+}
+
+/* ---------- 2. Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--bg-page);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- 3. Layout ---------- */
+.app {
+  width: 100%;
+  max-width: 880px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.theme-toggle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  font-size: 1.3rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(20deg) scale(1.08);
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: minmax(300px, 400px) 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.app-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ---------- 4. Calculator card + display ---------- */
+.calculator,
+.history {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: background 0.3s ease;
+}
+
+.display {
+  background: var(--bg-display);
+  border-radius: 20px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: right;
+  overflow: hidden;
+}
+
+.display-expression {
+  min-height: 1.4em;
+  font-size: 1rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.display-value {
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  word-break: break-all;
+}
+
+.display-value.medium { font-size: 2.3rem; }
+.display-value.small  { font-size: 1.6rem; }
+
+.display-value.error {
+  color: var(--danger);
+  font-size: 1.4rem;
+}
+
+/* ---------- 5. Buttons ---------- */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  height: 64px;
+  border: none;
+  border-radius: 20px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-main);
+  transition: transform 0.12s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.btn:active,
+.btn.pressed {
+  transform: scale(0.93);
+  filter: brightness(0.9);
+  box-shadow: none;
+}
+
+.btn:focus-visible,
+.theme-toggle:focus-visible,
+.clear-history:focus-visible,
+.history-item:focus-visible {
+  outline: 3px solid var(--equals-end);
+  outline-offset: 2px;
+}
+
+.btn-number   { background: var(--btn-number); }
+.btn-function { background: var(--btn-function); }
+.btn-operator { background: var(--btn-operator); color: var(--btn-operator-text); }
+.btn-equals {
+  background: linear-gradient(135deg, var(--equals-start), var(--equals-end));
+  color: #ffffff;
+}
+
+/* ---------- 6. History ---------- */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.history-title {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.clear-history {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--btn-function);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  transition: transform 0.12s ease, filter 0.2s ease;
+}
+
+.clear-history:hover { filter: brightness(1.15); }
+.clear-history:active { transform: scale(0.94); }
+
+.history-empty {
+  margin: 24px 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.history-item {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 14px;
+  background: var(--bg-display);
+  color: var(--text-main);
+  text-align: right;
+  transition: transform 0.12s ease, filter 0.2s ease;
+}
+
+.history-item:hover  { filter: brightness(1.2); transform: translateX(-3px); }
+.history-item:active { transform: scale(0.98); }
+
+.history-expression {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.history-result {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+/* ---------- 7. Responsive design ---------- */
+@media (max-width: 760px) {
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+
+  .history-list {
+    max-height: 220px;
+  }
+}
+
+@media (max-width: 400px) {
+  body { padding: 16px 10px; }
+  .calculator, .history { padding: 14px; border-radius: 22px; }
+  .buttons { gap: 8px; }
+  .btn { height: 56px; font-size: 1.2rem; border-radius: 16px; }
+  .display-value { font-size: 2.4rem; }
+  .display-value.medium { font-size: 1.9rem; }
+  .display-value.small  { font-size: 1.4rem; }
+}
